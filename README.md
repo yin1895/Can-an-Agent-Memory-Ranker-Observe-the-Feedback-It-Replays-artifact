@@ -24,6 +24,10 @@ The four evaluation samples contain 21,437 panels and 2,282 positive votes that 
 
 The constrained match must replace **243 hits**. The [witness](supplement/witness.json) attains that bound. The [proof and independent checker](supplement/README.md) explain the distinction between matching a score and reproducing the underlying hits. The equal-score comparison and the [eight-query example](figo/opening.csv) were selected after examining the data. These are offline results. They do not estimate task success after a change in the displayed list.
 
+## Cross-system study and archive queries
+
+The [transfer experiments](transfer/README.md) run LangChain's time-weighted retriever and MemRL utility kernels on controlled LoCoMo streams. They also test which writes can be removed together. At one minute between questions, 122 writes change an output when deleted alone. Retaining only these outside writes leaves seven of ten banks infeasible. A different choice of 83 outside writes suffices with optional visible writes. The extension includes a second check of the 873 AgentLogs batches. Its environment is separate from the original experiment.
+
 ## Reproduce the experiments
 
 - [Full reproduction instructions](REPRODUCE.md) cover the 22 tests, CPU replay, 160 reference result files, resource checks, the optional upstream adapter and rebuilding inputs from public sources.
