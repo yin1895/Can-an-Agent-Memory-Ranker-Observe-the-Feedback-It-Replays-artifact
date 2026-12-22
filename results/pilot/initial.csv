@@ -1,0 +1,9 @@
+tie,k,clock,hidden,mandatory,flexible,free_initial,free_mandatory,repos_initial,repos_cold,forward_delete,reverse_delete,best_delete,events,full,closed,invalid
+bm25,3,finish,124,78,73,59,60,17,17,78,78,78,327,208,159,59
+bm25,3,start,120,78,73,58,59,16,17,78,78,78,327,212,159,61
+dense,3,finish,119,75,72,61,62,15,16,75,75,74,327,211,161,59
+dense,3,start,117,74,71,60,61,15,16,74,74,73,327,213,163,59
+bm25,1,finish,257,72,60,43,51,25,28,72,72,70,327,123,70,44
+bm25,1,start,251,72,60,43,51,24,28,72,72,71,327,128,71,48
+bm25,5,finish,80,61,59,53,53,15,15,61,61,61,327,247,210,37
+bm25,5,start,78,60,58,52,52,14,14,60,60,60,327,249,214,35

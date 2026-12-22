@@ -1,0 +1,10 @@
+{
+  "full": 1438,
+  "optimum": 1439,
+  "closed": 1160,
+  "match": true,
+  "all_optimal_except": [
+    10000249
+  ],
+  "attained": 1438
+}

@@ -1,0 +1,35 @@
+# Can an Agent Memory Ranker Observe the Feedback It Replays?
+
+This repository reproduces an audit of feedback visibility in logged agent-memory retrieval. It includes the numeric inputs, the ranking and optimization code, the reference outputs, and independent checks of the claimed bounds. All primary experiments run on a CPU. The recorded lists and votes stay fixed throughout the audit.
+
+## Check the main result
+
+Extract the complete repository. From its root, use CPython 3.11 with assertions enabled. The following commands run offline with the standard library.
+
+```sh
+python -B -S compare.py --manifest
+python -B -S verify.py
+python -B -S supplement/overlap.py
+python -B -S supplement/validate.py .
+```
+
+The four evaluation samples contain 21,437 panels and 2,282 positive votes that meet the scoring rule. The pilot sample is excluded from these totals.
+
+| Replay | Scored hits | What the check establishes |
+|---|---:|---|
+| All past positive votes | 1,438 | Reference set of hit identities |
+| Accept every vote on a returned item | 1,160 | Deterministic replay with visible feedback |
+| Select visible updates with hindsight | 1,439 | Maximum number of hits, pooled across repositories |
+| Match the reference score with hindsight | 1,438 | At most 1,195 original hits can be retained |
+
+The constrained match must replace **243 hits**. The [witness](supplement/witness.json) attains that bound. The [proof and independent checker](supplement/README.md) explain the distinction between matching a score and reproducing the underlying hits. The equal-score comparison and the [eight-query example](figo/opening.csv) were selected after examining the data. These are offline results. They do not estimate task success after a change in the displayed list.
+
+## Reproduce the experiments
+
+- [Full reproduction instructions](REPRODUCE.md) cover the 22 tests, CPU replay, 160 reference result files, resource checks, the optional upstream adapter and rebuilding inputs from public sources.
+- [Data provenance and release boundaries](SOURCES.md) identify the pinned inputs, modifications, attribution and limitations. The compact traces contain numeric features and identifiers. The raw conversations and model weights are excluded.
+- [Result map](REPRODUCE.md#3-locate-the-results) links each reported comparison to its output and generating program.
+- [Study chronology](protocol/README.md) records the order in which the analyses were specified. The dated notes are in Chinese and were not independently registered.
+- [Figure data and code](figo/README.md) include the overlap table and the generated TikZ. Open [explorer.html](explorer.html) locally for an optional Chinese-language interactive view. The commands and numerical checks above require no browser.
+
+The source for the article is maintained separately. This package can be checked without access to the manuscript repository.

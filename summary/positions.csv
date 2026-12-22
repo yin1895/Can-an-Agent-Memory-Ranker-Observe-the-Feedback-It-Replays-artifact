@@ -1,0 +1,11 @@
+part,positions,positive,full,closed,possible,impossible
+A,first3,424,360,280,327,48
+A,later,288,111,122,168,10
+B,first3,254,202,170,182,28
+B,later,173,54,60,89,8
+C,first3,363,304,191,266,49
+C,later,293,91,90,160,26
+D,first3,285,238,170,196,56
+D,later,202,78,77,104,14
+ABCD,first3,1326,1104,811,971,181
+ABCD,later,956,334,349,521,58

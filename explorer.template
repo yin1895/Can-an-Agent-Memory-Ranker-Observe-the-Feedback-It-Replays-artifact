@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Agent Memory Replay · 证据浏览</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#172e41;--sub:#4a6070;--rule:#cfdbd9;--green:#006f62;--teal:#dff2ec;--red:#a83e1a;--peach:#ffede3;--bg:#f7f8f5;--blue:#315a84;--nums:"Cambria","Georgia","Times New Roman",serif}
+body{margin:0;color:var(--navy);background:var(--bg);font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.62;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1088px,91vw);margin:auto}
+header,.row,.toolbar,.tabs,nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header,.row{justify-content:space-between}
+header{padding:22px 0 17px;border-bottom:1px solid var(--rule);font-size:14px}
+nav{gap:20px}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid #92c1b8}
+a:hover{color:var(--navy);border-color:var(--navy)}
+small,.small{color:var(--sub);font-size:13px}p{margin:9px 0 15px}h1,h2,h3{margin:0;letter-spacing:-.028em;line-height:1.32}
+h1{font-size:clamp(29px,3.3vw,45px);font-weight:680}
+h2{font-size:clamp(22px,2.45vw,30px);font-weight:670}
+h3{font-size:18px;margin-bottom:11px}
+.kicker{color:var(--green);font-size:12px;text-transform:uppercase;font-weight:760;letter-spacing:.12em}
+.logo{display:flex;align-items:center;gap:10px;letter-spacing:.035em;font-weight:750}
+.logo svg{width:25px;height:25px}
+.hero{padding:41px 0 24px}
+.hero .kicker{letter-spacing:.018em;font-weight:600;text-transform:none;font-size:15px;margin-bottom:10px}
+.hero>p{max-width:870px;font-size:17px;color:var(--sub);margin:15px 0 5px}
+strong{font-weight:680;color:var(--navy)}
+.mast{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--rule);background:white;border-radius:12px}
+.mast>div{padding:21px 24px}
+.mast>div+div{border-left:1px solid var(--rule)}
+.number{font-family:var(--nums);font-size:40px;color:var(--navy);line-height:1.18;margin:5px 0 8px}
+.amber{color:var(--red)}.green{color:var(--green)}
+.band{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:21px;margin-top:17px}
+.block{padding:32px 0;border-bottom:1px solid var(--rule)}
+.block .kicker{margin-bottom:6px}
+.panel{border:1px solid var(--rule);background:white;border-radius:12px;padding:22px 24px;min-width:0}
+.tint{background:#e9f3ee;border-color:#c9ded6}
+.toolbar{justify-content:space-between;margin-top:18px}
+.tabs{background:#e6ebe9;border-radius:9px;padding:3px;gap:3px;width:max-content;max-width:100%}
+button,select{font:inherit;color:var(--navy);cursor:pointer;border-radius:7px}
+button{border:0;background:transparent;padding:7px 15px;font-size:14px;font-weight:600}
+button:hover{background:#f2f6f5}button[aria-pressed=true]{background:var(--navy);color:white}
+select{padding:7px 24px 7px 10px;border:1px solid #89a5aa;background:#fff;max-width:100%}
+:focus-visible{outline:3px solid #ce8347;outline-offset:3px}
+.rankrow{display:grid;grid-template-columns:.82fr 1fr 1fr;gap:10px;align-items:center;border-bottom:1px solid #dde4e1;padding:10px 0}
+.rankrow:last-of-type{border-bottom:0}
+.rankrow.head{padding-top:0;font-size:13px;color:var(--sub);font-weight:660}
+.rankrow strong{font-size:15px;display:block}
+.tile{background:#f3f5f4;color:var(--sub);padding:9px 11px;border-radius:7px;border-left:3px solid #d7dfdc}
+.tile.in{background:var(--teal);color:var(--green);border-color:var(--green)}
+.tile b{color:inherit;font-size:17px;display:block}
+.tile span{font-size:12px}
+.formula{border-top:1px solid #b8d5c9;border-bottom:1px solid #b8d5c9;padding:13px 0;font-size:20px;font-family:var(--nums);text-align:center;font-style:italic}
+.note{font-size:14px;color:var(--sub);line-height:1.65}
+.inner{margin:8px 0 13px;background:#f2f5f4;padding:12px 14px;border-radius:7px}
+.bar{height:12px;border-radius:2px;background:#eef1f1;margin:6px 0 12px;overflow:hidden;display:flex}
+.bar i{background:var(--blue);display:block;height:100%}.bar i.green{background:var(--green)}.bar i.red{background:var(--red)}
+.metric{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.metric strong{font-size:17px}
+#gap,#forced{font-size:38px;font-family:var(--nums);font-weight:600}
+hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:21px;margin-top:16px}
+.compact-label{font-size:14px;font-weight:670;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.detail{font-size:14px;color:var(--sub);min-height:48px}
+.foot{padding:23px 0 42px;margin-bottom:0;font-size:13px;color:var(--sub)}
+.sources{display:flex;gap:16px;flex-wrap:wrap}
+.n{font-family:var(--nums);font-size:27px;font-weight:600}
+@media(max-width:760px){.band,.twocol,.mast{grid-template-columns:1fr}.mast>div+div{border-left:0;border-top:1px solid var(--rule)}.mast>div{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:13px 16px}.mast>div p{grid-column:span 2;margin:2px 0}.mast .number{font-size:30px;text-align:right}.panel{padding:16px}.hero{padding:24px 0 19px}.block{padding:24px 0}.tabs{gap:1px}button{padding:7px 11px}.rankrow{gap:5px;grid-template-columns:1.04fr 1fr 1fr}.rankrow strong{font-size:13px}.tile{padding:7px 6px}.tile b{font-size:14px}.tile span{font-size:11px}.rankrow small{font-size:11px}.hero>p{font-size:15px}.small{font-size:12px}.toolbar{gap:8px}nav{gap:13px}.band,.twocol{gap:12px}.n{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .22s ease}}
+@media print{.block,.panel{break-inside:avoid}body{background:#fff}.hero{padding-top:12px}a{border:0}}
+.ledger{display:grid;grid-template-columns:78px repeat(7,minmax(0,1fr));column-gap:5px;row-gap:7px;align-items:stretch;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;margin-top:6px}
+.ledger>*{min-height:33px;display:grid;place-items:center;background:#f0f3f2;border-radius:4px}
+.ledger .label,.ledger .unit{color:var(--sub);font-size:13px;background:none}
+.ledger .label{justify-content:start;text-align:left}
+.ledger .shown{background:var(--teal);color:var(--green);font-weight:700;border:1px solid #8cc5b7}
+.ledger .skip{background:var(--peach);color:var(--red);font-weight:640}
+.ledgernote{margin:15px 0 0}
+.resultpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resultpair>div{padding:10px 12px;background:#fff;border:1px solid #cfdcda;border-radius:8px}
+.resultpair .selected{border-color:var(--green);color:#fff;background:var(--green)}
+.resultpair b{font-size:20px}
+.resultpair span{display:block;font-size:13px}
+#caseScore{margin-bottom:11px;color:var(--green)}
+#caseDetail,#matchStory{margin:14px 0 0}
+.stack{display:flex;height:29px;border-radius:4px;overflow:hidden;background:#eef1f1;margin:6px 0}
+.stack span,.stack b{display:flex;justify-content:center;align-items:center;color:#fff;background:var(--blue);font-family:var(--nums);font-size:17px;font-weight:bold}
+.stack b{background:var(--red);min-width:0}
+.stack b.added{background:var(--green)}
+.key{font-size:13px;color:var(--sub);margin-bottom:14px}
+#minimum{margin:7px 0 8px}
+#opening{padding-top:6px;border-bottom:1px solid var(--rule)}
+#opening .kicker{margin:0 0 6px}
+@media(max-width:760px){#opening .tint{order:-1}}
+@media(max-width:550px){.ledger{grid-template-columns:52px repeat(7,minmax(0,1fr));column-gap:3px;font-size:12px;row-gap:5px}.ledger .label,.ledger .unit{font-size:11px}.ledger>*{min-height:28px}.ledgernote{margin-top:12px}.resultpair b{font-size:18px}.stack span,.stack b{font-size:14px}.stack{height:25px}#origin button,#counterfactual button{font-size:13px;padding:8px 7px}.hero h1{font-size:28px}.number{font-size:33px}.key{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="23" height="6" rx="1" fill="#006f62"/><rect x="2" y="11" width="16" height="6" rx="1" fill="#315a84"/><rect x="2" y="20" width="9" height="6" rx="1" fill="#a83e1a"/></svg>AGENT MEMORY <span class="small">/ 反馈回放</span></div>
+<nav><a href="README.md">实验说明</a><a href="SOURCES.md">来源</a><a href="REPRODUCE.md">复现</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="kicker" lang="en">Can an Agent Memory Ranker Observe the Feedback It Replays?</div>
+<h1>同样命中 1,438 次，有多少次对得上？</h1>
+<p>日志里已经有一张票，排序器当时能收到它吗？如果只能从自己返回的记忆学习，即使事后自由选择采纳哪些票，<strong>同分时也至少要换掉 243 次命中</strong>。先看一条可以手算的真实记录。</p>
+</section>
+<section id="opening" aria-labelledby="openingTitle">
+<div class="kicker">01 / 一次平局　·　Figure 1a</div>
+<h2 id="openingTitle">各命中一条，是 X 还是 Y？</h2>
+<p class="note">仓库 10000442 的前七次查询中，X 的文本相关性始终排第 4，共获五张正票。被评测的排序器只返回前三条。第八次查询有六条候选，智能体给 X 和 Y 各投了一张正票。</p>
+<div class="toolbar">
+<div class="tabs" id="origin" aria-label="选择 X 的反馈来源"><button type="button" data-v="full" aria-pressed="true">全历史</button><button type="button" data-v="visible" aria-pressed="false">只收可见票</button><button type="button" data-v="one" aria-pressed="false">补回第一票</button></div>
+<span class="small"><a href="figo/opening.csv">八次查询明细</a>　·　<a href="figo/opening.png">查看图 1</a></span>
+</div>
+<div class="band">
+<div class="panel">
+<div class="row"><h3>前七次查询中的 X</h3><small>绿色为入选，正票来自原日志</small></div>
+<div id="past" aria-live="polite"></div>
+<div class="small ledgernote">前两次会话重叠，第一票从第 3 次才可用。第 3 至 7 次会话也重叠，期间给 X 的四张新票到第 8 次才能用。只有第 8 次满足至少五个候选的计分条件。</div>
+</div>
+<div class="panel tint" aria-live="polite">
+<div class="row"><h3>第 8 次查询</h3><b id="caseScore"></b></div>
+<div id="finalRanks"></div>
+<p class="note" id="caseDetail"></p>
+</div>
+</div>
+<p class="note"><strong>为什么第一票重要？</strong> X 在第一轮排第四。排序器只能收到前三条记忆的反馈时，第一张票就进不来。之后 X 仍靠文本名次排在前三之外。选择“补回第一票”，只在第一次额外给它一张 X 的票，之后照常只收返回项的反馈。八次返回的集合就能与全历史逐次相同。</p>
+</section>
+<section class="block" id="agreement">
+<div class="kicker">02 / 277 个计分仓库　·　Figure 1b</div>
+<h2>保留原来的总分，至少要换掉多少次命中？</h2>
+<p class="note">每次命中对应一张具体的正票，仓库、会话、记忆与投票序号都相同才算重合。切换回放规则，看原来的命中有多少能保留。各仓库分别维护历史，分数合并计算。</p>
+<div class="toolbar">
+<div class="tabs" id="counterfactual" aria-label="可见票的采纳方式"><button type="button" data-v="match" aria-pressed="true">同分时保留最多</button><button type="button" data-v="direct" aria-pressed="false">收下全部可见票</button></div>
+<span class="small"><a href="figo/overlap.csv">逐仓库交集</a>　·　<a href="supplement/README.md">同分证明</a></span>
+</div>
+<div class="band">
+<div class="panel">
+<div id="matchBars" aria-live="polite"></div>
+<p class="note" id="matchStory"></p>
+</div>
+<div class="panel">
+<h3>最少要换掉多少次？</h3>
+<div id="minimum" class="number amber"></div>
+<div id="whyMinimum" class="note"></div>
+</div>
+</div>
+<p class="note">这会影响离线选型。保留原顺序能命中 1,326 次。记忆按正票数优先排序、同分看 BM25，读取全部历史时多命中 112 次，仅采纳返回项的全部正票时却少命中 166 次。候选列表和投票记录都固定，无法由此推断改动线上排序后的任务成功率。<a href="summary/contrasts.csv">逐对比较</a></p>
+</section>
+<section class="block" id="bound">
+<div class="kicker">03 / 同一条轨迹的上限</div><h2>换一个仓库样本，总分还能匹配吗？</h2>
+<div class="toolbar"><div id="parts" class="tabs" aria-label="仓库样本"></div><span class="small">固定前三名，仓库不重复 · <a href="summary/primary.csv">分组表</a></span></div>
+<div class="band"><div class="panel"><p id="partbase" class="small"></p><div id="partbars" aria-live="polite"></div><p id="partstory" class="detail"></p></div>
+<div class="panel"><h3>为什么需要两个上限</h3><p>逐次检验可以为每次命中挑选不同的历史。一条实际轨迹只能共享同一份历史，有些更新彼此冲突。</p><div class="inner">仓库 30000059 的逐次上限为 <b>122</b>，全历史得 <b>114</b>，联合求解才看出最多只能拿到 <b>110</b>。</div><small>联合上限允许离线看完整段历史。在线系统没有这项能力。</small></div></div>
+</section>
+<section class="block" id="case">
+<div class="kicker">04 / 反推必须使用的票</div>
+<h2>记忆 P 当时排在第 13 位，后来为什么进了前三？</h2>
+<p class="note">真实样本 B，仓库 20000092。原日志里有完整候选列表，评测方法只返回前三。切换反馈来源，看同一组候选的排名如何变化。绿色标出入选项。</p>
+<div class="toolbar">
+<div class="tabs" id="history"><button type="button" data-v="full" aria-pressed="true">全历史回放</button><button type="button" data-v="closed" aria-pressed="false">只采纳返回项的票</button></div>
+<span class="small">正文第 4.2 节 · <a href="summary/example.csv">三次查询的来源</a></span>
+</div>
+<div class="band">
+<div class="panel">
+<div class="rankrow head"><span>会话</span><span>记忆 P</span><span>记忆 Q</span></div>
+<div id="rankings" aria-live="polite"></div>
+<p class="detail" id="story"></p>
+<div class="small">P = 20001033　Q = 20000009。基础名次由 BM25 计算。先比此前累计票数，打平才看基础名次。这里只展示两条用于证明的记录。</div>
+</div>
+<div class="panel tint">
+<h3>两次入选关系就能锁定这张票</h3>
+<p>看全历史回放。第一行，Q 的基础名次更低，却挤进前三，而 P 没进。最后一行，P 入选，Q 落选。两次之间，Q 的分数保持不变。</p>
+<div class="formula">P<sub>新</sub> ≥ Q ≥ P<sub>旧</sub> + 1</div>
+<p>要复现全历史的两次入选结果，P 就必须增加至少一分。中间只有一次机会，恰好来自那次排第 13 的投票。</p>
+<div class="small">即使每条记忆都有未知的非负初始分，这个推断仍成立。</div>
+</div>
+</div>
+</section>
+<section class="block">
+<div class="kicker">05 / 要复现全部输出</div><h2>哪几张票是非用不可的？</h2>
+<div class="toolbar"><div class="tabs" id="prior"><button data-v="0" aria-pressed="true">初始分为零</button><button data-v="1" aria-pressed="false">允许任意非负初始分</button></div><span class="small">固定全历史产生的 21,437 个前三集合</span></div>
+<div class="band"><div class="panel"><div id="costbars" aria-live="polite"></div><p class="note">横条单位为正票，分母是全历史中 882 张来自未入选记录的票。一次会话里同一事实的正票归为一批。</p></div>
+<div class="panel tint"><div class="small">所有可行重建逐批都必须使用</div><div class="green"><span id="forced"></span> 张票</div><p id="explain" class="detail"></p><a class="small" href="summary/outside_ranges.csv">逐批上下界与路径</a></div></div>
+</section>
+<section class="block">
+<div class="kicker">06 / 两个独立的敏感性检查</div>
+<h2>返回多少条，反馈从哪里来</h2><p class="note">以下两栏都合并四组样本，左栏改变返回深度，右栏比较打分规则与反馈来源。正票总数均为 2,282。区间按仓库重抽样。</p>
+<div class="twocol">
+<div class="panel"><label class="compact-label" for="depth">计票优先的返回深度<select id="depth"></select></label><div id="depthbars" aria-live="polite"></div><div class="inner" id="depthtext"></div><p class="note">不可达命中属于丢失的命中。新增命中可以抵消总分差，无法复原那些特定事件。</p><a class="small" href="summary/uncertainty.csv">各深度与区间</a></div>
+<div class="panel"><label class="compact-label" for="route">固定返回前三的计分规则<select id="route"></select></label><div id="routebars" aria-live="polite"></div><div class="inner"><div class="small">参考回放减去仅采纳返回项的正票覆盖率</div><span id="gap"></span> <span class="small">个百分点</span><div id="ci" class="small"></div></div><p class="note" id="routestory"></p><a class="small" href="summary/paired_channels.csv">配对重抽样结果</a></div>
+</div>
+</section>
+</main>
+<footer class="foot"><b>适用边界</b>　数据来自 Richards 等人的 <a href="https://arxiv.org/abs/2608.29204">AgentLogs</a>，采用固定候选列表与已发生的投票。每个样本只保留当时可见的记录，历史更新以已完成会话为界。这里没有预测重新排序后的新投票或任务成功率。若系统声明使用独立共享反馈源，全历史回放有其合理用途。<p class="sources"><a href="README.md">研究说明</a><a href="SOURCES.md">来源与许可</a><a href="summary/events.csv">逐事件审计</a><a href="summary/incremental.csv">审计增量</a></p></footer>
+<script>
+"use strict";
+const R=@@REPLAY@@;
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+const bar=(label,n,total,kind='')=>'<div class="metric"><span>'+label+'</span><strong>'+fmt(n)+'</strong></div><div class="bar"><i class="'+kind+'" style="width:'+100*n/total+'%"></i></div>';
+function group(id,render){let b=[...$(id).querySelectorAll('button')];function choose(x){b.forEach(y=>y.setAttribute('aria-pressed',String(x===y)));render(x.dataset.v)} b.forEach(x=>x.onclick=()=>choose(x));choose(b[0])}
+function select(id,values,initial,render){let el=$(id);for(const [v,t] of values){el.add(new Option(t,v))}el.value=initial;el.onchange=()=>render(el.value);el.onchange()}
+group('origin',mode=>{
+ const arr=R.case.slice(0,7), end=R.case[7];
+ const row=(label,cells)=>'<span class="label">'+label+'</span>'+cells.join('');
+ const cell=(txt,cl='')=>'<span class="'+cl+'">'+txt+'</span>';
+ $('past').innerHTML='<div class="ledger">'+
+  row('查询',arr.map(s=>cell(s.panel,'unit')))+
+  row('文本名次',arr.map(s=>cell(s.base_X)))+
+  row('回放名次',arr.map(s=>cell(s[mode+'_rank_X'],s[mode+'_rank_X']<=3?'shown':'')))+
+  row('日志正票',arr.map(s=>cell(s.X_votes?'＋1':'—',s.X_votes?'skip':'')))+
+  row('已计票数',arr.map(s=>cell(s[mode+'_prior_X'])))+'</div>';
+ const display=['X','Y'].map(key=>{
+  const rank=end[mode+'_rank_'+key], hit=rank<=3;
+  return '<div class="'+(hit?'selected':'')+'"><b>'+key+' · 第 '+rank+' 名</b><span>'+(hit?'命中':'未命中')+'</span></div>';
+ }).join('');
+ $('finalRanks').innerHTML='<div class="resultpair">'+display+'</div>';
+ $('caseScore').textContent='得分 '+end[mode+'_hits']+' / '+(end.X_votes+end.Y_votes);
+ const pre='此时 X 已计入 '+end[mode+'_prior_X']+' 张历史票。';
+ $('caseDetail').textContent=pre+({full:'第一张票来自落选的 X。X 排第一，Y 排第四。',visible:'X 靠文本排第六，Y 排第三。得分没有变化，命中的事实换了。',one:'只从外部补回第一张，X 从第 3 次起进入前三，其余四张票就都能通过返回项获得。'})[mode];
+});
+group('counterfactual',choice=>{
+ const q=R.pool, k=R.depth[3], same=choice==='match'?q.shared:k.full-k.lost;
+ const baseline=q.full, alt=choice==='match'?q.closest:k.closed;
+ const line=(title,total,flag)=>{
+  const unique=total-same, width=100*unique/baseline;
+  return '<div class="metric"><span>'+title+'</span><strong>'+fmt(total)+'</strong></div><div class="stack"><span style="width:'+(100*same/baseline)+'%">'+fmt(same)+'</span><b class="'+(flag?'added':'')+'" style="width:'+width+'%">'+(width>=13?fmt(unique):'')+'</b></div><div class="key">共同命中 '+fmt(same)+' 次　·　'+(flag?'新增 ':'失去 ')+fmt(unique)+' 次</div>';
+ };
+ $('matchBars').innerHTML=line('全历史回放',baseline,false)+line(choice==='match'?'事后挑选可见票':'全部可见票都采纳',alt,true);
+ $('matchStory').textContent=choice==='match'?'允许事后看完整段日志，挑选哪些可见票进入状态。两条横柱一样长，彩色部分对应不同的投票事件。':'直接回放比全历史少 '+fmt(baseline-alt)+' 次。这个净差包含 '+fmt(k.lost)+' 次失去和 '+fmt(k.gained)+' 次新增。';
+ $('minimum').textContent=fmt(baseline-same)+' 次';
+ $('minimum').previousElementSibling.textContent=choice==='match'?'同分时最少要替换':'直接回放失去的原命中';
+ $('whyMinimum').textContent=choice==='match'?k.impossible_in_full+' 次原命中单独就不可能。要求共用一份历史，至少损失 '+(baseline-q.max_intersection)+' 次。还要保持原来的总分，最少损失 '+q.full_only+' 次，占 '+(q.full_only*100/baseline).toFixed(2)+'%。':'这 '+k.lost+' 次中有 '+k.impossible_in_full+' 次无论怎么挑选可见票都不可能发生。剩下 '+(k.lost-k.impossible_in_full)+' 次各自有可行路径，未必能同时发生。';
+});
+group("history",function(h){
+ let s='';
+ for(const [id,label] of [['20001092','更早的查询'],['20001329','P 得到一票'],['20001564','下一次得票']]){
+  s+='<div class="rankrow"><div><strong>'+label+'</strong><small>'+id+'</small></div>';
+  for(const c of ['P','Q']){
+   const z=R.example[id+'-'+c],n=z[h+'_rank'];
+   s+='<div class="tile '+(n<=3?'in':'')+'"><b>第 '+n+' 名</b><span>基础 '+z.base+' · '+z[h+'_count']+' 票</span></div>';
+  }
+  s+='</div>';
+ }
+ $('rankings').innerHTML=s;
+ $('story').textContent=h==='full'?'全历史能读到 P 被排除时的投票。到最后一行，P 从基础第 5 名升到第 3 名，恰好入选。':'未返回 P 的那次正票无法进入状态。到最后一行，P 排第 7，Q 排第 2。第二次正票在当次排序之后才出现。';
+});
+for(const p of ['ABCD','A','B','C','D']){const b=document.createElement('button');b.type='button';b.dataset.v=p;b.textContent=p==='ABCD'?'四组合计':p;$('parts').append(b)}
+group('parts',p=>{
+ let z=R.totals[p],n=z.events,t=fmt(z.full);
+ $('partbase').textContent=fmt(z.slates)+' 份候选列表，'+z.scored_repos+' 个有计分正票的仓库，'+fmt(n)+' 张计分正票';
+ $('partbars').innerHTML=bar('全历史命中',z.full,n)+bar('可见票全部采纳',z.closed,n,'green')+bar('逐次分别可达的上限',z.possible,n)+bar('同一条合法轨迹的上限',z.maximum,n,'green');
+ $('partstory').textContent=(z.full===z.pooled?'存在离线构造恰好命中 '+t+' 次。':'全历史得分超过联合上限 '+(z.full-z.maximum)+' 次，连总分也无法匹配。')+'其中 '+z.invalid+' 次原命中逐条就不可达，'+z.exceed+' 个仓库的总分超过本仓上限。'
+});
+select("depth",Object.keys(R.depth).map(k=>[k,'前 '+k+' 条']),'3',k=>{
+ let z=R.depth[k];
+ $('depthbars').innerHTML=bar('全历史',z.full,2282)+bar('可见票全部采纳',z.closed,2282,'green')+bar('原命中中不可达',z.impossible_in_full,2282,'red');
+ $('depthtext').innerHTML='<div class="n">'+z.lost+' − '+z.gained+' = '+(z.lost-z.gained)+'</div><div class="small">丢失 − 新增 = 净差。原命中里有 '+(z.impossible_in_full*100/z.full).toFixed(2)+'% 不可达。</div>';
+});
+select('route',[['bm25','计票优先 + BM25'],['log','BM25 + 对数加分'],['ema','余弦 + 饱和加分'],['all','混合打分 · 全部键'],['width5','混合打分 · 五取三'],['HLE','HLE · 五取三'],['HLE_shortlist','HLE · 只学短名单'],['ALF','ALFWorld · 五取三']],'HLE',key=>{
+ const z=R.routes[key],label=key==='HLE_shortlist'?'仅短名单历史':'全部历史';
+ $('routebars').innerHTML=bar('匹配过滤条件的静态方法',z.static,z.n)+bar(label,z.full,z.n)+bar('仅采纳返回项',z.closed,z.n,'green');
+ $('gap').textContent=(100*z.micro).toFixed(2);
+ $('ci').textContent='95% 区间　'+(100*z.lo).toFixed(2)+' 至 '+(100*z.hi).toFixed(2)+' 个百分点';
+ $('routestory').textContent='全程重建至少需要 '+z.minimum+' 张外部票。'+(key==='ALF'?'两侧覆盖率相同，只有 4 次计分正票真正面临名额竞争。':key==='HLE_shortlist'?'参考方只能接收第一阶段入选键的票。':['bm25','log','ema'].includes(key)?'这一规则可以精确判定每次命中。':'这是 MemRL 选择逻辑的移植，使用日志里的单条记忆投票。');
+});
+group('prior',v=>{
+ let z=R.costs[v],p=R.totals.ABCD;
+ $('costbars').innerHTML=bar('强制采纳可见票时的最低成本',v==='0'?p.fixed:p.fixed_prior,z.units)+bar('可跳过可见票时的最低成本',z.witness,z.units,'green')+bar('每批下界之和',z.unconditional,z.units,'red');
+ $('forced').textContent=z.unconditional;
+ $('explain').textContent='即使允许跳过可见票，总共也至少需要 '+z.witness+' 张。其中 '+z.unconditional+' 张可以直接锁定到具体批次。各批次的最小值不一定能同时实现。';
+});
+</script>
+</body></html>

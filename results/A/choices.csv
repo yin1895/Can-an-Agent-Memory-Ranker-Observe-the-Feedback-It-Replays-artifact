@@ -1,0 +1,16 @@
+k,metric,n,policies,full_lead,closed_lead,full_max,closed_max,lost_low,lost_high,flips,strict_pairs
+1,pos,712,12,log,static_display,308,252,65,65,29,65
+1,neg,112,12,static_rrf_dense_bm,static_rrf_dense_bm,57,57,0,0,4,63
+1,silent_line,1461,12,static_rrf_dense_bm,static_rrf_dense_bm,235,235,0,0,9,63
+1,silent_unique,1055,12,static_dense,static_dense,194,194,0,0,9,65
+1,silent_edit,1125,12,static_dense|static_rrf_dense_bm,static_dense|static_rrf_dense_bm,174,174,0,0,10,63
+3,pos,712,12,rrf_dense_bm|ema,static_display,473,424,19,36,20,64
+3,neg,112,12,static_bm25|static_rrf_dense_bm,static_bm25|static_rrf_dense_bm,79,79,0,0,2,62
+3,silent_line,1461,12,signed_hybrid,static_rrf_dense_bm,495,479,37,37,10,64
+3,silent_unique,1055,12,signed_hybrid,static_bm25,383,369,35,35,29,66
+3,silent_edit,1125,12,static_rrf_dense_bm,static_rrf_dense_bm,383,383,0,0,1,65
+5,pos,712,12,rrf_dense_bm,static_display,571,540,23,23,17,62
+5,neg,112,12,static_rrf_dense_bm,static_rrf_dense_bm,97,97,0,0,4,59
+5,silent_line,1461,12,static_bm25,static_bm25,705,705,0,0,9,64
+5,silent_unique,1055,12,log,static_bm25,547,540,21,21,13,63
+5,silent_edit,1125,12,static_bm25,static_bm25,549,549,0,0,2,65
