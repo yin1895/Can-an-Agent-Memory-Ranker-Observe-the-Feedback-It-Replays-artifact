@@ -27,10 +27,11 @@ python -B -S attribution.py --out local-proof
 python -B -S cases.py --out local-proof
 python -B -S opening.py --out local-proof
 python -B -S depth_plot.py --out local-proof/depth.tex
+python -B -S touch_plot.py --out local-proof/touch.tex
 python -B -S build_explorer.py --out local-proof/explorer.html
 ```
 
-The first five files are comparable to `summary/outside_ranges.csv`, `summary/outside_summary.csv`, `summary/example.csv`, `summary/events.csv` and `summary/positions.csv`. `opening.py` regenerates `figo/opening.tex`, `figo/opening.csv` and `figo/overlap.csv`. Compare these to the three files of the same names under `local-proof`. It replays the eight sessions for Figure 1a and recomputes all scored vote intersections for Figure 1b from the stored schedule. It also checks that importing just the first outside vote and accepting all visible votes reproduces all eight output sets. The last two commands reproduce `figo/depth.tex` and `explorer.html`. Open the bundled HTML in its original directory to follow its relative links.
+The first five files are comparable to `summary/outside_ranges.csv`, `summary/outside_summary.csv`, `summary/example.csv`, `summary/events.csv` and `summary/positions.csv`. `opening.py` regenerates `figo/opening.tex`, `figo/opening.csv` and `figo/overlap.csv`. Compare these to the three files of the same names under `local-proof`. It replays the eight sessions for Figure 1a and recomputes all scored vote intersections for Figure 1b from the stored schedule. It also checks that importing just the first outside vote and accepting all visible votes reproduces all eight output sets. The last three commands reproduce `figo/depth.tex`, `figo/touch.tex` and `explorer.html`. See [figure instructions](figo/README.md) to typeset the vector charts. Open the bundled HTML in its original directory to follow its relative links.
 
 ### Verify the equal-score result in Figure 1b
 

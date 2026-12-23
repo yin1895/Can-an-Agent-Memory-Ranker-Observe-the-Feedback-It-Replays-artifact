@@ -1,0 +1,20 @@
+% Shared standalone preamble. Compile each chart with XeLaTeX.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{19334B}
+\definecolor{slate}{HTML}{475D6C}
+\definecolor{hair}{HTML}{C8D4DB}
+\definecolor{mist}{HTML}{EAF1F5}
+\definecolor{sea}{HTML}{006C68}
+\definecolor{rust}{HTML}{AD451A}
+\newcommand{\charttext}{\fontsize{8.5}{10}\selectfont}
+\newcommand{\ticktext}{\fontsize{7.6}{9}\selectfont}
+\newcommand{\heading}{\fontsize{9.4}{11}\selectfont\bfseries}
+\tikzset{chart/.style={x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,
+    text=ink,font=\charttext,line cap=round,line join=round},
+    tick/.style={font=\ticktext,text=slate},
+    heading/.style={font=\heading},
+    dot/.style={circle,minimum size=13pt,inner sep=0pt,font=\charttext\bfseries\itshape},
+    arrow/.style={-{Stealth[length=4pt,width=3.5pt]},line width=1.2pt}}
