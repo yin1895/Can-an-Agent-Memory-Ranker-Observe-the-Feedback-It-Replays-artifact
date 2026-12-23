@@ -1,0 +1,6 @@
+part,early_hits,early_impossible,finish_hits,finish_hits_always_blocked,always_hits,always_hits_blocked
+A,475,61,471,57,469,57
+B,259,39,256,36,254,36
+C,404,79,395,75,389,72
+D,315,70,316,70,313,69
+ABCD,1453,249,1438,238,1425,234

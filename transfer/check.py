@@ -18,6 +18,8 @@ def report(ref):
         q=read(ref,"recency",**kw)
         h=read(ref,"sensitivity",seed=0,minutes=m)
         c=read(ref,"cost",**kw)
+        if m==1:
+            assert [total(t,k) for k in ("live_tied","live_lost","live_gained")]==[149,9,6]
         assert len(t)==len(a)==len(h)==len(q)==len(c)==len(z)==10
         for s,x,y,u,v,p in zip(t,a,c,q,h,z,strict=True):
             assert len({r["bank"] for r in [s,x,y,u,v,p]})==1
@@ -53,14 +55,21 @@ def report(ref):
         print("utility",k,[total(read(ref,"utility",width=5,permutation=i),k) for i in range(6)])
     for a in ("broadcast","individual","permuted"):
         delta=[]
+        leave_one=[]
         for s in range(6):
             data=read(ref,"credit",permutation=s,assignment=a)
             assert len(data)==10
             assert total(data,"positive")==(3225 if a=="broadcast" else 699)
             delta.append(total(data,"reference")-total(data,"logged"))
+            loo=[delta[-1]-(int(r["reference"])-int(r["logged"])) for r in data]
+            leave_one.append((min(loo),max(loo)))
         assert delta=={"broadcast":[-27,-20,-15,-30,-23,-13],"individual":[7,3,4,4,13,17],
                        "permuted":[2,-10,-2,6,2,11]}[a]
-        print(a,delta)
+        if a=="broadcast":
+            assert leave_one[0]==(-29,-17)
+        if a=="individual":
+            assert leave_one[0]==(3,8) and sum(lo<=0 for lo,hi in leave_one[1:])==3
+        print(a,delta,"leave-one-bank-out",leave_one)
     for m in [1,5,15,60]:
         print("LangChain",m,[[total(read(ref,"sensitivity",minutes=m,seed=s),k) for s in range(6)]
                          for k in ("live_sets","forced")])

@@ -64,7 +64,7 @@ def compute(data,results,out,parts=None):
     out=Path(out);out.mkdir(exist_ok=True,parents=True)
     cert=pth/"certificates"
     combined=verify.combined(data,cert,parts)
-    (out/"pooled.json").write_text(json.dumps(combined,indent=2)+"\n",encoding="utf8")
+    (out/"pooled.json").write_text(json.dumps(combined,indent=2)+"\n",encoding="utf8",newline="\n")
     print('pooled',combined,flush=True)
     emit(out,'leadership',contests(results,parts))
     emit(out,'incremental',incremental(results))

@@ -44,6 +44,10 @@ python -B -S supplement/validate.py .
 
 The first recomputes upper bounds and schedules. The second enumerates 500 small histories and independently checks the stored witness. At 1,438 hits, 1,195 original hits can be retained and 243 must be replaced.
 
+### Check timing, scoring cohorts and signed schedules
+
+See the [additional checks](audit/README.md) for the four offline commands, the five signed configurations, the optional second optimization and the optional check against the pinned MemRL definitions. These checks are separate from the 160 numerical reference files below. The full replay and these additional checks were also run on Linux with CPython 3.11.11. The pooled JSON uses LF line endings on both platforms.
+
 ## 2. Replay all five numeric streams
 
 Use a fresh virtual environment outside a synced folder. Install the pinned packages in [requirements.txt](requirements.txt) once. Subsequent commands run offline. The delivered reference folders are `results` and `summary`. The commands below write to separate directories and preserve those references. If the project is synced, specify absolute paths on a nonsynced local disk for the two output directories in all three commands.
@@ -74,6 +78,8 @@ The checker compares bytes, including numerical text, gzip bytes and a particula
 |Which votes are mandatory in every explanation?|[batch summaries](summary/outside_summary.csv), [per-batch paths](summary/outside_ranges.csv)|`attribution.py`|
 |Figure 3 and clustered estimates|[uncertainty](summary/uncertainty.csv), [positions](summary/positions.csv)|`aggregate.py`, `cases.py`, `depth_plot.py`|
 |Table 2 and residual tie ordering|[selectors](summary/selectors.csv), [leaders](summary/leadership.csv), [pairwise comparisons](summary/contrasts.csv), [tie permutations](summary/permuted_leaders.csv)|`choices.py`, `contrasts.py`, `tie_check.py`|
+|Depth and release controls in Sections 6.2 and 6.4|[fixed cohorts](audit/depth_control.csv), [clock bounds](audit/clock_control.csv)|`audit_controls.py`, `check_clocks.py`, `release_witness.py`|
+|Signed schedules in Table 3|[replayable grants](audit/hybrid_witness.csv), [interpretation](audit/README.md)|`hybrid_witness.py`|
 |Table 3 and entry restrictions|[channels](summary/channels.csv), [paired intervals](summary/paired_channels.csv), [five-output experiment](summary/gate_transfer.csv)|`closure.py`, `memrl.py`, `eligibility.py`, `hybrid.py`, `packed.py`, `sensitivity.py`|
 |Completeness, initial state, greedy deletion, and parameter checks|[cohorts](summary/cohorts.csv), [initial](summary/initial.csv), [repair](summary/repair.csv), [closure](summary/closure.csv)|`cohorts.py`, `initial.py`, `repair.py`, `closure.py`|
 |Number of live states on the highest-volume repository|[state counts](diagnostics/state_work.csv), [sample C](results/C/by_repo.csv)|`bench.py` and `joint.py`|

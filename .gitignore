@@ -16,3 +16,7 @@ __pycache__/
 *.onnx
 .DS_Store
 Thumbs.db
+/local-controls/
+/local-witness.csv
+/mrl-memory_service.txt
+/mrl-value_driven.txt
