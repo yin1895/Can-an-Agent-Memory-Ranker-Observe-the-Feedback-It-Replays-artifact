@@ -1,5 +1,8 @@
 # Reproducing the feedback audit
 
+For the positive-count JSON interface, see [the command guide](AUDIT.md). The main answer table and the supplementary paired comparisons have [numeric checks and model instructions](answers/README.md). The [code fixtures](protocol-checks/README.md) document the two source channels. The first and second figures in the main text correspond to Figures 1 and 4 in the technical supplement.
+
+
 This package supports a standard-library certificate check, a complete numerical replay on CPU, and an optional source rebuild. Start in the directory containing this file. The analysis was run on 64-bit Windows with CPython 3.11.15. Source extraction for C and D also used a Linux CPU server. The replay requires no GPU, LLM service, network, account, or original prompts.
 
 ## 1. Verify the delivered evidence
@@ -35,7 +38,7 @@ The first five files are comparable to `summary/outside_ranges.csv`, `summary/ou
 
 ### Verify the equal-score result in Figure 1b
 
-The [supplement](supplement/README.md) uses the same four evaluation samples to maximize the number of original hits retained at the original pooled score. It supplies Sections 3.4 and 6.1 of the paper. Run this check separately from the 22 main unit tests. From the artifact root run the following two commands.
+The [supplement](supplement/README.md) uses the same four evaluation samples to maximize the number of original hits retained at the original pooled score. It supplies the equal-score bounds and pooled witness in the article. Run this check separately from the 24 unit tests. From the artifact root run the following two commands.
 
 ```bash
 python -B -S supplement/overlap.py
@@ -61,7 +64,7 @@ python -B -S compare.py --results check --summary check-summary
 python -B -S verify.py --data compact --cert check/certificates
 ```
 
-There are 22 unit tests. They include synthetic overlapping sessions, short exhaustive comparisons, graph reductions at depths one and three, a trace requiring a second level, coupled utilities, optimal batch intervals and rejection of intentionally altered certificates.
+There are 24 unit tests. They include synthetic overlapping sessions, short exhaustive comparisons, graph reductions at depths one and three, a trace requiring a second level, coupled utilities, optimal batch intervals and rejection of intentionally altered certificates.
 
 The final comparison covers 133 CSV files and five compressed certificates, then 22 summary files. The full replay and summary take several minutes on the test machine. Allow additional time and several GB of memory for a coupled utility problem in sample C. There is no hard elapsed-time assertion. `replay.py --parts B --core` offers a smaller diagnostic after installing the requirements. The pilot file still supplies setup data and this reduced run omits some exploratory tables.
 
@@ -74,13 +77,13 @@ The checker compares bytes, including numerical text, gzip bytes and a particula
 |Figure 1a, original eight panels and reconstructed inputs|[opening case](figo/opening.csv), [source identities](figo/README.md)|`opening.py`|
 |Figure 1b, closest equal-score schedule|[proof](supplement/README.md), [witness](supplement/witness.json), [intersections](figo/overlap.csv)|`supplement/overlap.py`, `supplement/validate.py`, `opening.py`|
 |Table 1, three queries, pooled witness|[primary](summary/primary.csv), [pooled](summary/pooled.json), [incremental](summary/incremental.csv)|`reach.py`, `joint.py`, `repair.py`, `initial.py`, `certify.py`|
-|Specific impossible record in sample B|[two comparisons in Section 4.2](summary/example.csv), [impossible events](results/B/unreachable.csv)|`cases.py`, `verify.py`|
+|Specific impossible record in sample B|[two-comparison witness](summary/example.csv), [impossible events](results/B/unreachable.csv)|`cases.py`, `verify.py`|
 |Which votes are mandatory in every explanation?|[batch summaries](summary/outside_summary.csv), [per-batch paths](summary/outside_ranges.csv)|`attribution.py`|
-|Figure 3 and clustered estimates|[uncertainty](summary/uncertainty.csv), [positions](summary/positions.csv)|`aggregate.py`, `cases.py`, `depth_plot.py`|
-|Table 2 and residual tie ordering|[selectors](summary/selectors.csv), [leaders](summary/leadership.csv), [pairwise comparisons](summary/contrasts.csv), [tie permutations](summary/permuted_leaders.csv)|`choices.py`, `contrasts.py`, `tie_check.py`|
-|Depth and release controls in Sections 6.2 and 6.4|[fixed cohorts](audit/depth_control.csv), [clock bounds](audit/clock_control.csv)|`audit_controls.py`, `check_clocks.py`, `release_witness.py`|
-|Signed schedules in Table 3|[replayable grants](audit/hybrid_witness.csv), [interpretation](audit/README.md)|`hybrid_witness.py`|
-|Table 3 and entry restrictions|[channels](summary/channels.csv), [paired intervals](summary/paired_channels.csv), [five-output experiment](summary/gate_transfer.csv)|`closure.py`, `memrl.py`, `eligibility.py`, `hybrid.py`, `packed.py`, `sensitivity.py`|
+|Supplement Figure 3 and clustered estimates|[uncertainty](summary/uncertainty.csv), [positions](summary/positions.csv)|`aggregate.py`, `cases.py`, `depth_plot.py`|
+|Supplement Table 2 and residual tie ordering|[selectors](summary/selectors.csv), [leaders](summary/leadership.csv), [pairwise comparisons](summary/contrasts.csv), [tie permutations](summary/permuted_leaders.csv)|`choices.py`, `contrasts.py`, `tie_check.py`|
+|Depth and release controls|[fixed cohorts](audit/depth_control.csv), [clock bounds](audit/clock_control.csv)|`audit_controls.py`, `check_clocks.py`, `release_witness.py`|
+|Signed schedules in Supplement Table 3|[replayable grants](audit/hybrid_witness.csv), [interpretation](audit/README.md)|`hybrid_witness.py`|
+|Supplement Table 3 and entry restrictions|[channels](summary/channels.csv), [paired intervals](summary/paired_channels.csv), [five-output experiment](summary/gate_transfer.csv)|`closure.py`, `memrl.py`, `eligibility.py`, `hybrid.py`, `packed.py`, `sensitivity.py`|
 |Completeness, initial state, greedy deletion, and parameter checks|[cohorts](summary/cohorts.csv), [initial](summary/initial.csv), [repair](summary/repair.csv), [closure](summary/closure.csv)|`cohorts.py`, `initial.py`, `repair.py`, `closure.py`|
 |Number of live states on the highest-volume repository|[state counts](diagnostics/state_work.csv), [sample C](results/C/by_repo.csv)|`bench.py` and `joint.py`|
 

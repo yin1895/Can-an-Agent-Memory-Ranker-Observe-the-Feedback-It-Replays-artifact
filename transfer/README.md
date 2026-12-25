@@ -1,6 +1,6 @@
 # Reproducing the cross-system and archive queries
 
-The second workload is a controlled retrieval experiment on LoCoMo. The questions are real benchmark entries. Their order and the retrieval clock are experimental inputs. AgentLogs remains the only source of operational voting events. All new runs used the CPU on a separate Linux compute server. There is no paid API, model serving process or answer generation.
+The second workload is a controlled retrieval experiment on LoCoMo. The questions are real benchmark entries. Their order and the retrieval clock are experimental inputs. AgentLogs remains the only source of operational voting events. These runs used the CPU on a separate Linux compute server. For the paired answer-generation extension, see [the answer study](../answers/README.md).
 
 ## Check the published measurements
 

@@ -1,0 +1,32 @@
+{
+  "ExpeL": {
+    "current": 2,
+    "evaluation": [
+      2,
+      3
+    ],
+    "training": [
+      0,
+      1
+    ],
+    "original_prompt_ids": [
+      0,
+      1,
+      3
+    ],
+    "filtered_prompt_ids": [
+      0,
+      1
+    ]
+  },
+  "ACE": {
+    "same_prediction_correct_label": [
+      "Predicted answer matches ground truth"
+    ],
+    "same_prediction_incorrect_label": [
+      "Predicted answer does not match ground truth",
+      "Predicted answer does not match ground truth",
+      "Predicted answer does not match ground truth"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+source,reward,n,f1_changed,different_context_same_gold_ids,f1_changed_same_gold_ids,of_these_both_miss,of_these_nonempty,banks_with_such_changes
+cold,evidence,300,38,129,23,17,6,9
+loc,evidence,300,39,129,24,16,8,9
+matched,matched,300,21,108,14,9,5,6
+reward,scaled,300,19,91,13,7,6,6
+reward,perfect,300,14,87,11,8,3,5

@@ -1,0 +1,67 @@
+{
+  "accept_all_hits": 0,
+  "certificate": {
+    "counts": [
+      0,
+      1
+    ],
+    "dual": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "schedule": [
+      {
+        "id": "q1",
+        "key": "B",
+        "outside": true,
+        "units": 1
+      }
+    ]
+  },
+  "full_hits": 1,
+  "impossible_full_hits": 1,
+  "input_sha256": "6e40552ec94d771463863d71c700365b5c2535475a5784fd75f1f7f6712eaff5",
+  "outside": [
+    {
+      "finish": 3,
+      "id": "q1",
+      "key": "B",
+      "votes": 1
+    }
+  ],
+  "reads": [
+    {
+      "accept_all": [
+        "A"
+      ],
+      "full": [
+        "A"
+      ],
+      "id": "q1"
+    },
+    {
+      "accept_all": [
+        "A"
+      ],
+      "full": [
+        "B"
+      ],
+      "id": "q2"
+    }
+  ],
+  "schema": 1,
+  "scored_votes": 2,
+  "unreachable": [
+    {
+      "id": "q2",
+      "key": "B",
+      "prior_id": "q1",
+      "prior_rank": 2,
+      "rank": 2,
+      "votes": 1
+    }
+  ]
+}

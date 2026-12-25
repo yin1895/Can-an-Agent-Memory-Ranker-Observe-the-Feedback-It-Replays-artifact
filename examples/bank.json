@@ -1,0 +1,36 @@
+{
+  "k": 1,
+  "min_size": 2,
+  "panels": [
+    {
+      "id": "q1",
+      "start": 2,
+      "finish": 3,
+      "items": [
+        {
+          "key": "A",
+          "votes": 0
+        },
+        {
+          "key": "B",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "start": 4,
+      "finish": 5,
+      "items": [
+        {
+          "key": "A",
+          "votes": 0
+        },
+        {
+          "key": "B",
+          "votes": 1
+        }
+      ]
+    }
+  ]
+}

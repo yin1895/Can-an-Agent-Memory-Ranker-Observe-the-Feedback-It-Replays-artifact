@@ -33,7 +33,7 @@ To preserve receipt order, the receipts visible from a session at any read must 
 
 In the ordered schedule, sessions 10005390, 30000790 and 40000375 release all their positive votes at the start. Everything else keeps the completion rule. This even attains the bound if each session must release its positives as a batch. The independent schedule also advances selected receipts in seven other sessions. The constants in the checker map session IDs to receipt positions (the field named ri). An absent finish yields no baseline update. The checker also moves each advanced receipt strictly inside its session, half an ordinal unit after its start. It verifies equality of both hit sets in each affected repository. The half step has no wall-clock interpretation. Neither construction asserts that the logged system actually released these votes at those times. Full-hit identities and denominators are recomputed for each schedule.
 
-## Signed selectors in Table 3
+## Signed selectors in Supplement Table 3
 
 [hybrid_witness.csv](hybrid_witness.csv) contains one schedule per sample, policy and repository. The five policies are the all-candidate hybrid, the five-key hybrid, HLE, HLE with shortlist feedback only, and ALFWorld. The checker reconstructs the required outputs, counts outside grants, replays the selected grants and checks equality of sets at every read, including unscored reads. It checks the original full-hit count and both cost columns against [channels.csv](../summary/channels.csv) for each sample and policy.
 

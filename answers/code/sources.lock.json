@@ -1,0 +1,18 @@
+{
+  "locomo": {
+    "repo": "snap-research/locomo",
+    "commit": "cbfbc1dba6bc53d00625212a0f22d55ffee7c1fc",
+    "files": {
+      "task_eval/evaluation.py": "8e3be5d57ff2ff9ec5cd05939592f468c5f3f1fd95d13e431932bdf6bf0fd6fd"
+    }
+  },
+  "transfer": {
+    "files": {
+      "encode.py": "58394b37c6ee8dfc160c8e460f6bac40bb67b4ed8e4c9512eaca5259250ffdec",
+      "environment.txt": "69654337ed7c0c13bc77ef3e89e48b8ef77a3b3c49960afbf5a496fac1fab02f",
+      "fetch.py": "e4b565d0db9aba8ce8b4dfa9b8dce6c39cd05eb4fed42b8d6945058bc30ba0e3",
+      "reference/utility.csv": "da11528ed500d0c91a348d1f558423f10c5083c61348f9c61324094df57de553",
+      "systems.py": "544c4b054ae4fb10e637cf063007f71cbb105d237b4e7ec60e6d991c1aa2202b"
+    }
+  }
+}

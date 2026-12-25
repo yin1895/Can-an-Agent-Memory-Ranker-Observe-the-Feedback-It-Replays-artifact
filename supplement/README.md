@@ -4,7 +4,7 @@
 
 ## Question and scope
 
-This post hoc analysis supplies Figure 1b and Sections 3.4 and 6.1 of the paper. It uses the same four samples, strict release times, empty initial counts, recorded positive votes, fixed panels, BM25 tie order and top-three count ranker. A grant on an omitted item is forbidden. The replay may decline any visible vote. It may use hindsight. We keep one history per repository and pool the hits. We do not require equal scores in each repository.
+This post hoc analysis supplies Figure 1b and the equal-score bounds and pooled witness in the article. It uses the same four samples, strict release times, empty initial counts, recorded positive votes, fixed panels, BM25 tie order and top-three count ranker. A grant on an omitted item is forbidden. The replay may decline any visible vote. It may use hindsight. We keep one history per repository and pool the hits. We do not require equal scores in each repository.
 
 Let F be the set of hit identities in the original full-history run. A positive vote is identified within a repository by its session, fact and index among positive votes on that fact in that session. For a closed replay with hit set R, write H = |R| and I = |R ∩ F|. We measure replacements by |F ∖ R| when H = |F|. This also equals |R ∖ F|. The symmetric difference is twice as large.
 

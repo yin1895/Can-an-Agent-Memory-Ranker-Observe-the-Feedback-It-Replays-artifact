@@ -33,3 +33,7 @@ The [upstream batch update](https://github.com/MemTensor/MemRL/blob/c1b322ca43de
 Codex assisted with the research design, implementation, and writing. Gemini provided critical feedback. The numerical charts come from the recorded outputs. The separate manuscript credits the illustration generator.
 
 This repository preserves upstream attribution. The upstream data terms apply to their respective sources. No separate open-source license has been granted for the new experiment code.
+
+## Answer audit and controlled code probes
+
+The [answer extension](answers/README.md) adds numeric turn IDs, annotation mappings, prompt and normalized-answer hashes, decoding metadata and scores derived from the same LoCoMo version as the retrieval study. Numeric records and hashes can remain linkable to public inputs. Model weights and raw questions, dialogue turns, predictions and prompts are excluded. The model comes from [Qwen](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/tree/7dabda4d13d513e3e842b20f0d435c732f172cbe). The [score lock](answers/code/sources.lock.json) and [transfer fetcher](transfer/fetch.py) pin the upstream files. The [source checks](protocol-checks/README.md) use synthetic fixtures with code fetched separately from ExpeL and ACE. These checks do not redistribute upstream repositories or make claims about the historical evaluation inputs.
